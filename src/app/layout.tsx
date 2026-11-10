@@ -18,6 +18,7 @@ export const metadata: Metadata = {
     description: "Looking to hire a Webflow developer or designer? Webflow Jobs is the leading job board that connects top talent with companies seeking experts. Find the right opportunity or hire today!",
   },
   verification: {
+    google: "r_BPSrpllWPn8psIPoednT6AAiK53hmA1qtnKIy485U",
     other: { "msvalidate.01": "5A1BA4839CD8FA02CCDD952F843BEE1D" },
   },
   icons: {
