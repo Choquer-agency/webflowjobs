@@ -41,6 +41,7 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com" rel="preconnect" />
         <link href="https://fonts.gstatic.com" rel="preconnect" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=ABeeZee:wght@400&family=Roboto+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+        <script src="https://heycliff.com/leads.js" data-site="cls_pcqjgo8u7ykct0ppves8" async></script>
       </head>
       <body>
         <script
