@@ -9,6 +9,7 @@ const BASE_URL = 'https://www.webflow.jobs';
 
 interface CategoryConfig {
   h1: string;
+  title?: string;
   metaDescription: string;
   intro: string;
 }
@@ -16,8 +17,9 @@ interface CategoryConfig {
 const CATEGORIES: Record<string, CategoryConfig> = {
   'webflow-developer': {
     h1: 'Webflow Developer Jobs',
+    title: 'Webflow Developer Jobs: Remote & Full-Time | Webflow Jobs',
     metaDescription:
-      'Find the latest Webflow developer job opportunities. Browse full-time, freelance, and remote positions for experienced Webflow developers.',
+      'Browse open Webflow developer jobs at agencies and startups, updated as new roles are posted. Apply directly from each listing.',
     intro:
       'Explore open positions for Webflow developers. Whether you specialize in custom code, Webflow CMS, or full-stack Webflow builds, find the role that matches your skill set.',
   },
@@ -43,7 +45,7 @@ const CATEGORIES: Record<string, CategoryConfig> = {
       'Find conversion rate optimization roles at companies building on Webflow. These positions focus on A/B testing, landing page optimization, and data-driven growth.',
   },
   'google-ads': {
-    h1: 'Google Ads Jobs | Webflow Jobs',
+    h1: 'Google Ads Jobs',
     metaDescription:
       'Find Google Ads specialist positions in the Webflow ecosystem. Browse PPC, SEM, and paid search roles from companies hiring Webflow-savvy marketers.',
     intro:
@@ -138,7 +140,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const config = CATEGORIES[category];
   if (!config) return {};
   return {
-    title: `${config.h1} | Webflow Jobs`,
+    title: config.title ?? `${config.h1} | Webflow Jobs`,
     description: config.metaDescription,
     alternates: {
       canonical: `${BASE_URL}/jobs/category/${category}`,
