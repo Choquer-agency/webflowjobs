@@ -8,6 +8,8 @@ There is no ranking of named firms here. A list tells you who exists. It cannot 
 
 That judgment is yours, and the sections below give you a method for it. Webflow Jobs is a job board built only for Webflow roles, serving employers in the US and Canada. That is why this guide treats hiring a person as a real option alongside an agency.
 
+![Flat illustration of an employer at a desk comparing three agency proposals side by side, with a checklist and a scorecard next to them](illustration)
+
 ## When a Webflow design agency makes sense (and when a freelancer or in-house hire is the better fit)
 
 Start with the shape of the work, before the size of the budget. The same money can buy an agency project, a few months of a freelancer or a good part of a year of an employee. What decides the fit is how many skills the job needs, how long it lasts and who will run the site once it is live.
@@ -319,6 +321,9 @@ Ownership of a Webflow site should sit with the company that paid for it. That m
 
 Hiring a Webflow designer means hiring one person. Hiring a Webflow design agency means hiring a team, usually with project management and quality assurance built in. A single designer suits a narrow, defined job, or a company that already has copy and development covered. An agency suits a rebuild, a rebrand or any project that needs several skills on one deadline. If the work turns out to be ongoing, a long-term hire may suit better than either, and Webflow Jobs lists Webflow roles for US and Canadian employers.`;
 
+const ILLUSTRATION_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480"><rect width="960" height="480" fill="#FFF4E3"/><rect y="360" width="960" height="120" fill="#E8C9A0"/><g fill="#fff" stroke="#FF9500" stroke-width="4"><rect x="90" y="200" width="170" height="210" rx="10"/><rect x="285" y="200" width="170" height="210" rx="10"/><rect x="480" y="200" width="170" height="210" rx="10"/></g><g fill="#FF9500"><rect x="110" y="225" width="130" height="14" rx="4"/><rect x="110" y="255" width="100" height="10" rx="4"/><rect x="305" y="225" width="130" height="14" rx="4"/><rect x="305" y="255" width="100" height="10" rx="4"/><rect x="500" y="225" width="130" height="14" rx="4"/><rect x="500" y="255" width="100" height="10" rx="4"/></g><rect x="700" y="90" width="190" height="250" rx="12" fill="#fff" stroke="#333" stroke-width="4"/><g stroke="#333" stroke-width="5" fill="none" stroke-linecap="round"><path d="M722 140l10 10 18-20"/><path d="M722 190l10 10 18-20"/><path d="M722 240l10 10 18-20"/></g><circle cx="370" cy="110" r="36" fill="#333"/><rect x="325" y="150" width="90" height="40" rx="16" fill="#333"/></svg>';
+const ILLUSTRATION_SRC = 'data:image/svg+xml;utf8,' + encodeURIComponent(ILLUSTRATION_SVG);
+
 function inline(s: string): string {
   return s
     .replace(/&/g, '&amp;')
@@ -335,6 +340,8 @@ function toHtml(md: string): string {
   while (i < lines.length) {
     const line = lines[i];
     if (!line.trim()) { i++; continue; }
+    const img = line.match(/^!\[([^\]]*)\]\(illustration\)$/);
+    if (img) { out.push(`<figure><img src="${ILLUSTRATION_SRC}" alt="${img[1]}" width="960" height="480" style="max-width:100%;height:auto" /></figure>`); i++; continue; }
     if (line.startsWith('### ')) { out.push(`<h3>${inline(line.slice(4))}</h3>`); i++; continue; }
     if (line.startsWith('## ')) { out.push(`<h2>${inline(line.slice(3))}</h2>`); i++; continue; }
     if (line.startsWith('|')) {
