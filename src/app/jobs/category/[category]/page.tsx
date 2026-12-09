@@ -59,11 +59,12 @@ const CATEGORIES: Record<string, CategoryConfig> = {
       'Work from anywhere. Browse remote Webflow positions spanning development, design, SEO, and more -- all offering the flexibility of working from home or wherever you choose.',
   },
   freelance: {
-    h1: 'Freelance Webflow Jobs',
+    h1: 'Freelance Web Developer Jobs in Webflow',
+    title: 'Freelance Web Developer Jobs in Webflow | Webflow Jobs',
     metaDescription:
-      'Browse freelance Webflow projects and contract opportunities. Find short-term and ongoing freelance work for Webflow developers and designers.',
+      'Browse freelance web developer jobs that use Webflow, from hourly fixes to ongoing contracts, posted by companies hiring in the US and Canada.',
     intro:
-      'Find freelance Webflow gigs and contract projects. Whether you are looking for one-off builds or ongoing retainer work, these listings are tailored for independent professionals.',
+      'This page lists freelance web developer jobs that use Webflow, posted by companies hiring in the US and Canada. Each listing shows the company, the job type and the date it was posted, and the Apply button takes you to the employer. Some roles are one-off builds and others are ongoing contracts, so open a listing to see what the work involves. If you would rather work from anywhere, you can also browse remote Webflow roles. The listings below update as new roles are posted, and you can compare several before deciding where to apply.',
   },
   'full-time': {
     h1: 'Full-Time Webflow Jobs',
@@ -276,6 +277,49 @@ export default async function CategoryPage({ params }: Props) {
                     </div>
                   ))}
                 </div>
+              </div>
+            )}
+            {category === 'freelance' && (
+              <div className="max-width-medium" style={{ marginTop: '3rem' }}>
+                <h2 className="heading-style-h3">What freelance Webflow work looks like</h2>
+                <p>
+                  Freelance Webflow work comes in several shapes. Some companies want ongoing help with small changes to a site they already run, often paid by the hour. Others need a part-time contributor for a marketing site, or a single contractor to build a new brand website from start to finish. The mix changes as employers post and close roles, so the listings above are the best guide to what is open right now.
+                </p>
+                <p>
+                  Most freelance roles ask for hands-on Webflow skills such as building layouts, setting up CMS collections, making pages responsive and publishing changes safely. Some also mention design, SEO or custom code. If you are not sure whether to focus on building or on design, read about{' '}
+                  <Link href="/resources/webflow-designer-vs-webflow-developer" style={{ color: 'rgb(255, 149, 0)', textDecoration: 'underline' }}>
+                    which side of Webflow work suits you
+                  </Link>
+                  . If location matters to you, browse the{' '}
+                  <Link href="/jobs/category/remote" style={{ color: 'rgb(255, 149, 0)', textDecoration: 'underline' }}>
+                    remote Webflow roles
+                  </Link>{' '}
+                  as well.
+                </p>
+
+                <h2 className="heading-style-h3" style={{ marginTop: '2rem' }}>How to read a freelance listing before you apply</h2>
+                <p>
+                  A few details decide whether a freelance listing is a good fit, so check them before you apply:
+                </p>
+                <ul>
+                  <li><strong>Hourly or fixed scope.</strong> Hourly work suits ongoing tweaks, while a fixed scope suits a defined build. If the listing does not say, ask before you start.</li>
+                  <li><strong>Ongoing or one-off.</strong> Look for words such as retainer, ongoing or long-term versus a single project with an end date.</li>
+                  <li><strong>Time zone and availability.</strong> Check whether the company expects overlap with its working hours or meetings at set times.</li>
+                  <li><strong>Tools named in the ad.</strong> Note any design tools, integrations or code skills mentioned alongside Webflow, and make sure you can show real work with them.</li>
+                  <li><strong>How to apply.</strong> Follow the instructions in the listing exactly and link to live Webflow sites you have built.</li>
+                </ul>
+                <p>
+                  If a listing is vague about pay, scope or who you would be working for, ask for those details in writing before you commit time to it.
+                </p>
+
+                <h2 className="heading-style-h3" style={{ marginTop: '2rem' }}>Taxes and paperwork for freelancers</h2>
+                <p>
+                  Working as a freelancer usually means handling your own taxes and paperwork instead of relying on an employer. This page does not give tax advice. If you are in the US, the IRS publishes a{' '}
+                  <a href="https://www.irs.gov/businesses/small-businesses-self-employed" target="_blank" rel="noopener noreferrer" style={{ color: 'rgb(255, 149, 0)', textDecoration: 'underline' }}>
+                    self-employed and small business page
+                  </a>{' '}
+                  that explains where to start, and a qualified tax professional can answer questions about your own situation.
+                </p>
               </div>
             )}
             </div>
