@@ -4,8 +4,6 @@ const markdown = `A work home scam aimed at web designers usually looks like an 
 
 Most of these checks take a few minutes. They work on any job board, any recruiter message and any offer that lands in your inbox, so you can keep using them long after you finish reading.
 
-![Illustrated remote job listing on a laptop screen, with warning markers beside an upfront fee, a request to deposit a check and a note saying the interview is chat only](illustration)
-
 ## What a Work-From-Home Scam Looks Like for Web Designers and Developers
 
 The [Federal Trade Commission's guide to job scams](https://consumer.ftc.gov/articles/job-scams) puts it plainly. Scammers advertise jobs the same way honest employers do, through online ads, job sites and social media. They promise a job, but they want your money and your personal information. That is the core of every work-from-home scam, whatever the job title says.
