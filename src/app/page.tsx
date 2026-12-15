@@ -7,9 +7,9 @@ import { getJobs } from '@/lib/data';
 export const revalidate = 900;
 
 export const metadata: Metadata = {
-  title: 'Webflow Developers & Designers for Hire | Webflow Jobs',
+  title: 'Webflow Jobs: Job Board for Webflow Developers & Designers',
   description:
-    'Webflow Jobs is the leading job board for Webflow developers and designers. Browse remote Webflow developer jobs, hire vetted Webflow developers, or post a job to reach top Webflow talent.',
+    'Browse Webflow developer and designer jobs at agencies and startups, or post a job to reach Webflow talent. A job board only for Webflow roles.',
   alternates: { canonical: 'https://www.webflow.jobs' },
   openGraph: {
     title: 'Webflow Developers & Designers for Hire | Webflow Jobs',
