@@ -4,6 +4,8 @@ const markdown = `A work home scam aimed at web designers usually looks like an 
 
 Most of these checks take a few minutes. They work on any job board, any recruiter message and any offer that lands in your inbox, so you can keep using them long after you finish reading.
 
+![Illustrated remote job listing on a laptop screen, with warning markers beside an upfront fee, a request to deposit a check and a note saying the interview is chat only](illustration)
+
 ## What a Work-From-Home Scam Looks Like for Web Designers and Developers
 
 The [Federal Trade Commission's guide to job scams](https://consumer.ftc.gov/articles/job-scams) puts it plainly. Scammers advertise jobs the same way honest employers do, through online ads, job sites and social media. They promise a job, but they want your money and your personal information. That is the core of every work-from-home scam, whatever the job title says.
@@ -185,6 +187,9 @@ If you already sent money, contact the company you used to pay (your bank, card 
 
 Job scams in the US can be reported to the FTC at ReportFraud.ftc.gov and to your state attorney general. In Canada, report online at reportcyberandfraud.canada.ca or call the Canadian Anti-Fraud Centre at 1-888-495-8501, and victims should also contact local police. After reporting, you can keep browsing roles on Webflow Jobs, using the same checks on every listing.`;
 
+const ILLUSTRATION_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480"><rect width="960" height="480" fill="#FFF4E3"/><rect x="280" y="60" width="400" height="260" rx="14" fill="#fff" stroke="#333" stroke-width="5"/><rect x="200" y="320" width="560" height="30" rx="10" fill="#333"/><g fill="#FF9500"><rect x="310" y="90" width="200" height="16" rx="4"/><rect x="310" y="130" width="340" height="12" rx="4"/><rect x="310" y="170" width="340" height="12" rx="4"/><rect x="310" y="210" width="340" height="12" rx="4"/><rect x="310" y="250" width="340" height="12" rx="4"/></g><g fill="#D93025"><circle cx="700" cy="136" r="16"/><circle cx="700" cy="216" r="16"/><circle cx="700" cy="256" r="16"/></g></svg>';
+const ILLUSTRATION_SRC = 'data:image/svg+xml;utf8,' + encodeURIComponent(ILLUSTRATION_SVG);
+
 function inline(s: string): string {
   return s
     .replace(/&/g, '&amp;')
@@ -201,6 +206,8 @@ function toHtml(md: string): string {
   while (i < lines.length) {
     const line = lines[i];
     if (!line.trim()) { i++; continue; }
+    const img = line.match(/^!\[([^\]]*)\]\(illustration\)$/);
+    if (img) { out.push(`<figure><img src="${ILLUSTRATION_SRC}" alt="${img[1]}" width="960" height="480" style="max-width:100%;height:auto" /></figure>`); i++; continue; }
     if (line.startsWith('### ')) { out.push(`<h3>${inline(line.slice(4))}</h3>`); i++; continue; }
     if (line.startsWith('## ')) { out.push(`<h2>${inline(line.slice(3))}</h2>`); i++; continue; }
     if (line.startsWith('- ')) {
