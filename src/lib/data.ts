@@ -3,6 +3,7 @@ import resourcesData from "@/data/resources.json";
 import jobsData from "@/data/jobs.json";
 import { applyGuideOverride } from "./webflowDesignerVsDeveloperGuide";
 import { chooseWebflowDesignAgencyGuide } from "./chooseWebflowDesignAgencyGuide";
+import { applyCareerGuideOverride } from "./webflowCareerGuide";
 
 // ---------------------------------------------------------------------------
 // Convex client (optional — falls back to local JSON if not configured)
@@ -206,7 +207,7 @@ export async function getDesignerProjects(designerId: string): Promise<DesignerP
 // Resources (static JSON)
 // ---------------------------------------------------------------------------
 
-const resources = [...(resourcesData as Resource[]), chooseWebflowDesignAgencyGuide].map(applyGuideOverride);
+const resources = [...(resourcesData as Resource[]), chooseWebflowDesignAgencyGuide].map(applyGuideOverride).map(applyCareerGuideOverride);
 
 /** Returns all published resources sorted by publishedAt descending. */
 export function getResources(): Resource[] {
